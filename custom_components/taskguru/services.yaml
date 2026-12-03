@@ -1,0 +1,198 @@
+add_task:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    type:
+      required: true
+      selector:
+        select:
+          options: [habit, daily, todo]
+    title:
+      required: true
+      selector:
+        text:
+    points:
+      selector:
+        number: { min: -100, max: 100, mode: box }
+    notes:
+      selector:
+        text:
+    days:
+      selector:
+        select:
+          multiple: true
+          options: [mon, tue, wed, thu, fri, sat, sun]
+    due:
+      selector:
+        date:
+    icon:
+      selector:
+        icon:
+    list_id:
+      selector:
+        text:
+    checklist:
+      selector:
+        object:
+
+update_task:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    title:
+      selector:
+        text:
+    points:
+      selector:
+        number: { min: -100, max: 100, mode: box }
+    notes:
+      selector:
+        text:
+    days:
+      selector:
+        select:
+          multiple: true
+          options: [mon, tue, wed, thu, fri, sat, sun]
+    due:
+      selector:
+        date:
+    icon:
+      selector:
+        icon:
+    list_id:
+      selector:
+        text:
+    checklist:
+      selector:
+        object:
+
+remove_task:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+
+score:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    direction:
+      selector:
+        select:
+          options: [cycle, up, down, reset, toggle]
+
+checklist_add:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    text:
+      required: true
+      selector:
+        text:
+
+checklist_toggle:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    item_id:
+      required: true
+      selector:
+        text:
+
+checklist_remove:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    task_id:
+      required: true
+      selector:
+        text:
+    item_id:
+      required: true
+      selector:
+        text:
+
+clear_completed:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    list_id:
+      selector:
+        text:
+
+add_list:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    name:
+      required: true
+      selector:
+        text:
+    icon:
+      selector:
+        icon:
+
+update_list:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    list_id:
+      required: true
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    icon:
+      selector:
+        icon:
+
+remove_list:
+  target:
+    entity:
+      integration: taskguru
+      domain: sensor
+  fields:
+    list_id:
+      required: true
+      selector:
+        text:

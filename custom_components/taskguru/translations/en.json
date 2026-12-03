@@ -1,0 +1,220 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add person",
+        "description": "Pick an HA person. Name and picture come from Settings → People. Add once per person.",
+        "data": {
+          "person": "Person"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This person is already added."
+    }
+  },
+  "services": {
+    "add_task": {
+      "name": "Dodaj zadanie",
+      "description": "Dodaje nawyk, zadanie codzienne lub pozycję listy.",
+      "fields": {
+        "type": {
+          "name": "Rodzaj",
+          "description": "habit = nawyk, daily = codzienne, todo = lista"
+        },
+        "title": {
+          "name": "Nazwa",
+          "description": "Treść zadania"
+        },
+        "points": {
+          "name": "Punkty",
+          "description": "Ile punktów za wykonanie (domyślnie 1/2/3)"
+        },
+        "notes": {
+          "name": "Notatka",
+          "description": "Dodatkowy opis"
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Codzienne: dni tygodnia (mon…sun)"
+        },
+        "due": {
+          "name": "Termin",
+          "description": "Lista: termin wykonania"
+        },
+        "icon": {
+          "name": "Ikona",
+          "description": "np. mdi:broom"
+        },
+        "list_id": {
+          "name": "Lista",
+          "description": "ID listy (zadania z listy)"
+        },
+        "checklist": {
+          "name": "Podlista",
+          "description": "Lista punktów, np. [\"mleko\", \"chleb\"]"
+        }
+      }
+    },
+    "update_task": {
+      "name": "Zmień zadanie",
+      "description": "Zmienia pola istniejącego zadania.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID z atrybutów sensora"
+        },
+        "title": {
+          "name": "Nazwa",
+          "description": "Nowa nazwa"
+        },
+        "points": {
+          "name": "Punkty",
+          "description": "Nowa liczba punktów"
+        },
+        "notes": {
+          "name": "Notatka",
+          "description": "Nowa notatka"
+        },
+        "days": {
+          "name": "Dni",
+          "description": "Codzienne: dni tygodnia"
+        },
+        "due": {
+          "name": "Termin",
+          "description": "Lista: termin (puste = usuń)"
+        },
+        "icon": {
+          "name": "Ikona",
+          "description": "np. mdi:broom"
+        },
+        "list_id": {
+          "name": "Lista",
+          "description": "ID listy (zadania z listy)"
+        },
+        "checklist": {
+          "name": "Podlista",
+          "description": "Lista punktów, np. [\"mleko\", \"chleb\"]"
+        }
+      }
+    },
+    "remove_task": {
+      "name": "Usuń zadanie",
+      "description": "Usuwa zadanie.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID zadania"
+        }
+      }
+    },
+    "score": {
+      "name": "Zalicz zadanie",
+      "description": "Nawyk: cycle przełącza start → zielony (+) → czerwony (−) → start; up/down/reset ustawia stan. Codzienne/lista: odhacz lub cofnij.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID zadania"
+        },
+        "direction": {
+          "name": "Kierunek",
+          "description": "cycle, up, down, reset lub toggle"
+        }
+      }
+    },
+    "checklist_add": {
+      "name": "Dodaj punkt podlisty",
+      "description": "Dodaje punkt do podlisty zadania z listy.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID zadania"
+        },
+        "text": {
+          "name": "Tekst",
+          "description": "Treść punktu"
+        }
+      }
+    },
+    "checklist_toggle": {
+      "name": "Odhacz punkt podlisty",
+      "description": "Przełącza punkt podlisty.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID zadania"
+        },
+        "item_id": {
+          "name": "ID punktu",
+          "description": "ID punktu podlisty"
+        }
+      }
+    },
+    "checklist_remove": {
+      "name": "Usuń punkt podlisty",
+      "description": "Usuwa punkt podlisty.",
+      "fields": {
+        "task_id": {
+          "name": "ID zadania",
+          "description": "ID zadania"
+        },
+        "item_id": {
+          "name": "ID punktu",
+          "description": "ID punktu podlisty"
+        }
+      }
+    },
+    "clear_completed": {
+      "name": "Wyczyść ukończone",
+      "description": "Usuwa ukończone pozycje z listy domownika.",
+      "fields": {
+        "list_id": {
+          "name": "Lista",
+          "description": "Tylko z tej listy (puste = wszystkie)"
+        }
+      }
+    },
+    "add_list": {
+      "name": "Dodaj listę",
+      "description": "Dodaje nową listę zadań osobie.",
+      "fields": {
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa listy"
+        },
+        "icon": {
+          "name": "Ikona",
+          "description": "np. mdi:cart"
+        }
+      }
+    },
+    "update_list": {
+      "name": "Zmień listę",
+      "description": "Zmienia nazwę/ikonę listy. ID 'habits' i 'dailies' to sekcje Nawyki i Codzienne.",
+      "fields": {
+        "list_id": {
+          "name": "ID listy",
+          "description": "ID listy"
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nowa nazwa"
+        },
+        "icon": {
+          "name": "Ikona",
+          "description": "Nowa ikona"
+        }
+      }
+    },
+    "remove_list": {
+      "name": "Usuń listę",
+      "description": "Usuwa listę razem z jej zadaniami.",
+      "fields": {
+        "list_id": {
+          "name": "ID listy",
+          "description": "ID listy"
+        }
+      }
+    }
+  }
+}
