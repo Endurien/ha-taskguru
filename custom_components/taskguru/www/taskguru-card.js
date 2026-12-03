@@ -1,5 +1,5 @@
 /* Task Guru card — nawyki, codzienne i listy dla każdego domownika. */
-const TM_VERSION = "0.2.1";
+const TM_VERSION = "0.2.2";
 const DAYS = [["mon", "Pn"], ["tue", "Wt"], ["wed", "Śr"], ["thu", "Cz"], ["fri", "Pt"], ["sat", "So"], ["sun", "Nd"]];
 const ALL_DAYS = DAYS.map(([k]) => k);
 const MONTHS = ["sty", "lut", "mar", "kwi", "maj", "cze", "lip", "sie", "wrz", "paź", "lis", "gru"];
@@ -134,7 +134,12 @@ class TaskGuruCard extends HTMLElement {
       await this._hass.callService("taskguru", service, data, { entity_id: eid });
       return true;
     } catch (err) {
-      this._toast(err?.message || String(err));
+      console.error("Task Guru:", service, data, err);
+      const msg = err?.message || err?.error || (typeof err === "object" ? JSON.stringify(err) : String(err));
+      if (this._draft) {
+        this._draft.error = `Błąd zapisu (${service}): ${msg}`;
+        this._renderDialog();
+      } else this._toast(msg);
       return false;
     }
   }
@@ -556,6 +561,7 @@ class TaskGuruCard extends HTMLElement {
         d.checklist.splice(Number(el.dataset.i), 1);
         return this._renderDialog();
       case "save":
+        d.error = null;
         return d.mode === "list" ? this._saveList() : this._saveTask();
       case "delete":
         return this._deleteDraft();
@@ -723,6 +729,7 @@ class TaskGuruCard extends HTMLElement {
 
     // zachowaj przewinięcie i fokus przy przerysowaniu
     const scroll = root.querySelector(".panel")?.scrollTop || 0;
+    if (d.error) html = html.replace('<div class="dfoot">', `<div class="err">${esc(d.error)}</div><div class="dfoot">`);
     root.innerHTML = `<style>${DIALOG_STYLE}</style>
       <div class="overlay"><div class="panel" role="dialog" aria-modal="true">${html}</div><div class="toast"></div></div>`;
     root.querySelector(".panel").scrollTop = scroll;
@@ -864,7 +871,8 @@ ${SHARED}
 .frow { display: flex; gap: 14px; align-items: flex-start; }
 .ficon { color: var(--tm-muted); margin-top: 9px; flex: none; }
 .fbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
-.fbody.hint { margin-top: 9px; line-height: 1.45; }
+.fbody.hint { margin-top: 9px; line-height: 1.45; display: block; }
+.err { margin: 0 20px 4px; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--tm-bad) 14%, transparent); color: var(--tm-bad); font-size: .9em; overflow-wrap: anywhere; }
 .fbody select, .fbody textarea, .fbody input[type=date] { width: 100%; }
 textarea { resize: vertical; }
 .who { padding-top: 8px; }

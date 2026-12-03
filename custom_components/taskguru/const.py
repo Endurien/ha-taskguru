@@ -1,7 +1,7 @@
 """Stałe integracji Task Guru."""
 
 DOMAIN = "taskguru"
-VERSION = "0.2.1"
+VERSION = "0.2.2"
 
 CONF_NAME = "name"
 CONF_PERSON = "person"
