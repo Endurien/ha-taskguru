@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from typing import Any
 
 import voluptuous as vol
@@ -161,7 +162,10 @@ class WeekPointsSensor(_PointsSensor):
             "entry_id": self.member.entry.entry_id,
             "person": self.member.person,
             "avatar": self.member.avatar,
-            **self.member.snapshot(),
+            # głęboka kopia: HA porównuje stare i nowe atrybuty, więc nie mogą
+            # wskazywać na te same (zmieniane w miejscu) listy, inaczej karta
+            # nie dostaje zmian
+            **copy.deepcopy(self.member.snapshot()),
         }
 
 
